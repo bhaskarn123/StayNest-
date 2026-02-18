@@ -1,0 +1,149 @@
+<% layout("/layouts/boilerplates") %>
+    <style>
+       #filters {
+         display: flex;
+         flex-wrap: wrap;
+         align-items: center;
+       }
+       .filter{
+         text-align: center;
+         margin-right: 2rem;
+         margin-top: 2rem;
+         opacity: 0.7;
+       }
+       .filter:hover{
+         opacity: 1;
+         cursor: pointer;
+       }
+       .filter p {
+         font-size: 0.8rem;
+       }
+      .tax-id{
+         display: none;
+      }
+
+      .toggle-switch{
+         border: 1px solid black;
+         border-radius: 1rem;
+         height: 3.5rem;
+         padding: 1rem;
+         margin-left: 2rem;
+         display: flex;
+         align-items: center;
+      }
+
+    </style>
+
+    <div id="filters">
+         <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p> 
+         </div>
+
+   
+         <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p> 
+         </div>
+
+   
+         <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p> 
+         </div>
+   
+      
+         <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p> 
+         </div>
+      
+   
+         <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Pools</p> 
+         </div>
+   
+      
+         <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>castles</p> 
+         </div>
+   
+   
+         <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p> 
+         </div>
+      
+      
+         <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Pools</p> 
+         </div>
+      
+      
+         <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>castles</p> 
+         </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Campinf</p> 
+         </div>
+      
+      
+         <div class="filter">
+            <div><i class="fa-solid fa-cow"></i></div>
+            <p>Forms</p> 
+         </div>
+      
+      
+         <div class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p> 
+         </div>
+         <div class="toggle-switch">
+            <div class="form-check-reverse form-switch">
+               <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+               <label class="form-check-label" for="switchCheckDefault">Display total after Taxes</label>
+            </div>
+         </div>
+    </div>
+    <div class="row row-cols-lg-3 row-cols-mg-2 row-cols-sm-1 mt-3">
+         <% for(let listing of allListings) { %>
+           <a href="/listings/<%= listing._id %>" class="listing-links">
+            <div class="card col listing-card" >
+           <img 
+               src="<%= listing.image.url %>" 
+               class="card-img-top" 
+               alt="listing" 
+               style="height: 20rem;"
+            >
+
+           <div class="card-img-overlay">abcg</div>
+           <div class="card-body">
+             <p class="card-text"> 
+                <b><%= listing.title %></b> <br>
+               &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %> /night
+               <i class="tax-id">&nbsp; &nbsp; +18% GST </i>
+             </p>
+          </div>
+       </div>
+       </a>
+       <% } %>
+    </div>
+<script>
+  let taxSwitsh = document.getElementById("switchCheckDefault");
+  taxSwitsh.addEventListener("click",()=> {
+ let taxid = document.getElementsByClassName("tax-id");
+  for(id of taxid){
+      if(id.style.display != "inline"){
+         id.style.display = "inline";
+      }else{
+         id.style.display = "none";
+      }
+   }
+ });
+</script>
+    
